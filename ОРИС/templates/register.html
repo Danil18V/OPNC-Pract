@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<h2>Регистрация</h2>
+<form method="POST">
+    <p><label>Имя пользователя</label><br>
+       <input type="text" name="username" value="{{ username|default('') }}"></p>
+    <p><label>Пароль (минимум 6 символов)</label><br>
+       <input type="password" name="password"></p>
+    <button type="submit">Создать аккаунт</button>
+</form>
+<p>Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>.</p>
+{% endblock %}

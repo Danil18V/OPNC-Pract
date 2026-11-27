@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Главная — КиноБаза{% endblock %}
+{% block content %}
+<h2>Список фильмов</h2>
+{% if movies %}
+    {% for movie in movies %}
+        <div>
+            <h3>{{ movie.title }} ({{ movie.year }})</h3>
+            {% if movie.genre %}<p><strong>Жанр:</strong> {{ movie.genre }}</p>{% endif %}
+            {% if movie.director_name %}<p><strong>Режиссёр:</strong> {{ movie.director_name }}</p>{% endif %}
+            <p>{{ movie.description[:60] }}...</p>
+            <p class="owner">Добавил: {{ movie.owner }}</p>
+            <a href="{{ url_for('detail', movie_id=movie.id) }}">Подробнее</a>
+            {% if current_user and current_user.id == movie.user_id %}
+                | <a href="{{ url_for('edit_movie', movie_id=movie.id) }}">Редактировать</a> |
+                <form class="inline" method="POST"
+                      action="{{ url_for('delete_movie', movie_id=movie.id) }}"
+                      onsubmit="return confirm('Точно удалить?');">
+                    <button type="submit">Удалить</button>
+                </form>
+            {% endif %}
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>Пока фильмов нет.</p>
+{% endif %}
+{% endblock %}
