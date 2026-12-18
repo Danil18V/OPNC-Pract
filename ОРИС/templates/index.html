@@ -2,12 +2,46 @@
 {% block title %}Главная — КиноБаза{% endblock %}
 {% block content %}
 <h2>Список фильмов</h2>
+
+<form method="GET" action="{{ url_for('index') }}" style="margin-bottom:1rem;">
+    <input type="text" name="q" value="{{ q or '' }}"
+           placeholder="Поиск по названию и описанию..." style="width:300px;">
+
+    <label>Жанр:</label>
+    <select name="genre">
+        <option value="">— любой, —</option>
+        {% for g in genres %}
+            <option value="{{ g }}" {% if genre == g %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Год от:</label>
+    <input type="number" name="year_from" value="{{ year_from or '' }}" style="width:80px;">
+    <label>до:</label>
+    <input type="number" name="year_to" value="{{ year_to or '' }}" style="width:80px;">
+
+    <label>Сортировка:</label>
+    <select name="sort">
+        <option value="year_desc"  {% if sort == 'year_desc' %}selected{% endif %}>От новых к старым</option>
+        <option value="year_asc"   {% if sort == 'year_asc' %}selected{% endif %}>От старых к новым</option>
+        <option value="title_asc"  {% if sort == 'title_asc' %}selected{% endif %}>По названию (А→Я)</option>
+        <option value="title_desc" {% if sort == 'title_desc' %}selected{% endif %}>По названию (Я→А)</option>
+        <option value="rating_desc" {% if sort == 'rating_desc' %}selected{% endif %}>По рейтингу (убыв.)</option>
+        <option value="rating_asc"  {% if sort == 'rating_asc' %}selected{% endif %}>По рейтингу (возр.)</option>
+        <option value="genre_asc"  {% if sort == 'genre_asc' %}selected{% endif %}>По жанру</option>
+    </select>
+
+    <button type="submit">Применить</button>
+    <a href="{{ url_for('index') }}">Сбросить</a>
+</form>
+
 {% if movies %}
     {% for movie in movies %}
         <div>
             <h3>{{ movie.title }} ({{ movie.year }})</h3>
             {% if movie.genre %}<p><strong>Жанр:</strong> {{ movie.genre }}</p>{% endif %}
             {% if movie.director_name %}<p><strong>Режиссёр:</strong> {{ movie.director_name }}</p>{% endif %}
+            {% if movie.rating %}<p><strong>Рейтинг:</strong> {{ movie.rating }}</p>{% endif %}
             <p>{{ movie.description[:60] }}...</p>
             <p class="owner">Добавил: {{ movie.owner }}</p>
             <a href="{{ url_for('detail', movie_id=movie.id) }}">Подробнее</a>
@@ -23,6 +57,11 @@
         <hr>
     {% endfor %}
 {% else %}
-    <p>Пока фильмов нет.</p>
+    {% if q or genre or year_from or year_to %}
+        <p>Ничего не найдено по заданным условиям.</p>
+        <p><a href="{{ url_for('index') }}">Показать все фильмы</a></p>
+    {% else %}
+        <p>Пока фильмов нет.</p>
+    {% endif %}
 {% endif %}
 {% endblock %}

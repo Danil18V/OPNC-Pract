@@ -9,11 +9,13 @@
        <input type="number" name="year" value="{{ year }}" style="width:300px;"></p>
     <p><label>Жанр</label><br>
        <input type="text" name="genre" value="{{ genre }}" style="width:300px;"></p>
+    <p><label>Рейтинг (0–10)</label><br>
+       <input type="number" step="0.1" name="rating" value="{{ rating }}" style="width:300px;"></p>
     <p><label>Режиссёр</label><br>
        <select name="director_id" style="width:310px;">
            <option value="">— не указан —</option>
            {% for d in directors %}
-               <option value="{{ d.id }}" {% if director_id|int == d.id %}selected{% endif %}>{{ d.name }}</option>
+               <option value="{{ d.id }}" {% if director_id and director_id|int == d.id %}selected{% endif %}>{{ d.name }}</option>
            {% endfor %}
        </select></p>
     <p><label>Описание</label><br>

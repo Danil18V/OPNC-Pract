@@ -9,6 +9,8 @@
        <input type="number" name="year" value="{{ year|default('') }}" style="width:300px;"></p>
     <p><label>Жанр (необязательно)</label><br>
        <input type="text" name="genre" value="{{ genre|default('') }}" style="width:300px;"></p>
+    <p><label>Рейтинг (0–10, необязательно)</label><br>
+       <input type="number" step="0.1" name="rating" value="{{ rating|default('') }}" style="width:300px;"></p>
     <p><label>Режиссёр (необязательно)</label><br>
        <select name="director_id" style="width:310px;">
            <option value="">— не указан —</option>

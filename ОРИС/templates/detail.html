@@ -4,6 +4,7 @@
 <h2>{{ movie.title }} ({{ movie.year }})</h2>
 {% if movie.genre %}<p><strong>Жанр:</strong> {{ movie.genre }}</p>{% endif %}
 {% if movie.director_name %}<p><strong>Режиссёр:</strong> {{ movie.director_name }}</p>{% endif %}
+{% if movie.rating %}<p><strong>Рейтинг:</strong> {{ movie.rating }}</p>{% endif %}
 <p><strong>Описание:</strong> {{ movie.description }}</p>
 <p class="owner">Добавил: {{ movie.owner }}</p>
 {% if current_user and current_user.id == movie.user_id %}

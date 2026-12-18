@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS movies (
     year        INTEGER NOT NULL,
     genre       TEXT,
     description TEXT NOT NULL,
+    rating      REAL DEFAULT 0,
     director_id INTEGER,
     user_id     INTEGER NOT NULL,
     FOREIGN KEY (director_id) REFERENCES directors(id),
